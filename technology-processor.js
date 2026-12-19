@@ -23,7 +23,7 @@ function technologyProcessorArt(art){
  const css=document.getElementById('tech-processor-style');
  if(!css.textContent.includes('tech-code-drift'))css.textContent += `
  .tech-code-drift{animation:tech-code-float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
- @keyframes tech-code-float{0%,100%{transform:translateY(2px);opacity:.65}50%{transform:translateY(-5px);opacity:1}}
+ @keyframes tech-code-float{0%,100%{transform:translateY(2px);opacity:.85}50%{transform:translateY(-7px);opacity:1}}
  .tech-data-cell{animation:tech-cell-scan 3.4s ease-in-out infinite}
  @keyframes tech-cell-scan{0%,65%,100%{opacity:.16}20%{opacity:.9}}
  .tech-wireless{animation:tech-wireless-pulse 3s ease-in-out infinite}
@@ -32,10 +32,22 @@ function technologyProcessorArt(art){
  body[data-crystal-motion="off"] :is(.tech-code-drift,.tech-data-cell,.tech-wireless){animation:none!important}
  [data-motion-visible="false"] :is(.tech-code-drift,.tech-data-cell,.tech-wireless){animation-play-state:paused}
  `;
- function label(x,y,str,delay,size=11){const t=node(overlay,'text',{x,y,fill:'#52679f','font-family':'ui-monospace, monospace','font-size':size,'font-weight':600,class:'tech-code-drift',style:'animation-delay:'+delay+'s'});t.textContent=str}
- label(16,37,'</>',-1,17);label(250,39,'0101',-3,12);label(13,196,'const',-4,12);label(266,196,'AI',-2,15);
- function panel(x,y,delay){const p=node(overlay,'g',{class:'tech-code-drift',style:'animation-delay:'+delay+'s'});node(p,'rect',{x,y,width:48,height:30,rx:5,fill:'#edf4ff','fill-opacity':'.88',stroke:'#8e9cd1','stroke-width':'.8'});node(p,'path',{d:'M'+(x+5)+' '+(y+8)+'h38',stroke:'#a6b6de'});for(let i=0;i<3;i++){node(p,'circle',{cx:x+6+i*4,cy:y+4,r:1,fill:'#788bc7'});node(p,'rect',{x:x+6+(i%2)*5,y:y+12+i*5,width:18+i*5,height:2,rx:1,fill:i===1?'#61b8c8':'#838bc6',class:'tech-data-cell',style:'animation-delay:'+(-i*.4+delay)+'s'})}}
- panel(5,62,-2);panel(267,139,-4);
+ function label(x,y,str,delay,size=11){const t=node(overlay,'text',{x,y,fill:'#354d91',stroke:'#eff8ff','stroke-width':'.8','paint-order':'stroke','font-family':'ui-monospace, monospace','font-size':size,'font-weight':750,class:'tech-code-drift',style:'animation-delay:'+delay+'s'});t.textContent=str}
+ label(12,34,'</>',-1,23);label(241,35,'0101',-3,17);label(9,202,'const',-4,17);label(272,207,'AI',-2,21);label(111,234,'{ code }',-2.8,13);
+ const defs=svg.querySelector('defs');
+ const grad=node(defs,'linearGradient',{id:id+'-terminal',x1:'0',y1:'0',x2:'1',y2:'1'});
+ node(grad,'stop',{'stop-color':'#f2fcff','stop-opacity':'.98'});node(grad,'stop',{offset:'1','stop-color':'#a0b6ed','stop-opacity':'.9'});
+ function panel(x,y,delay,lines){
+  const p=node(overlay,'g',{class:'tech-code-drift',style:'animation-delay:'+delay+'s'});
+  node(p,'rect',{x:x+3,y:y+5,width:65,height:43,rx:6,fill:'#505b9c',opacity:'.22'});
+  node(p,'rect',{x,y,width:65,height:43,rx:6,fill:'url(#'+id+'-terminal)',stroke:'#7189c8','stroke-width':'1'});
+  node(p,'path',{d:'M'+(x+5)+' '+(y+10)+'h55',stroke:'#8fa7de'});
+  node(p,'path',{d:'M'+(x+5)+' '+(y+7)+'V'+(y+5)+'H'+(x+59),stroke:'white','stroke-width':'1.3',fill:'none',opacity:'.9'});
+  for(let i=0;i<3;i++)node(p,'circle',{cx:x+7+i*5,cy:y+5,r:1.4,fill:['#8d8cd8','#79bace','#6388c8'][i]});
+  lines.forEach((line,i)=>{const t=node(p,'text',{x:x+5,y:y+19+i*9,fill:i===1?'#285f83':'#354b86','font-family':'monospace','font-size':'7.5','font-weight':'700'});t.textContent=line});
+  node(p,'rect',{x:x+51,y:y+32,width:4,height:6,rx:1,fill:'#438ca8',class:'tech-data-cell',style:'animation-delay:'+delay+'s'});
+ }
+ panel(3,52,-2,['> run()','  ready','> _']);panel(252,146,-4,['101100','010011','DATA >']);
  const wireless=node(overlay,'g',{stroke:'#657fc1','stroke-width':1.5,'stroke-linecap':'round',fill:'none'});
  for(let i=0;i<3;i++){const radius=6+i*5;node(wireless,'path',{d:'M'+(160-radius)+' '+(23-i*4)+' Q160 '+(15-i*9)+' '+(160+radius)+' '+(23-i*4),class:'tech-wireless',style:'animation-delay:'+(-i*.45)+'s'})}
  node(wireless,'circle',{cx:160,cy:27,r:2,fill:'#6b91cd',stroke:'none'});
