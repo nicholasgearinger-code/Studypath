@@ -7,7 +7,7 @@ function technologyProcessorArt(art){
   style.textContent+='body[data-crystal-motion="off"] :is(.tech-processor-signal,.tech-processor-core){animation:none!important}[data-motion-visible="false"] :is(.tech-processor-signal,.tech-processor-core),body[data-motion-hidden="true"] :is(.tech-processor-signal,.tech-processor-core,.tech-code-drift,.tech-wireless){animation-play-state:paused}';
   document.head.append(style);
  }
- art.innerHTML='<svg viewBox="0 0 320 245" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="none"><defs><linearGradient id="'+id+'-board" x2=".7" y2="1"><stop stop-color="#cbdaf4"/><stop offset="1" stop-color="#727eb7"/></linearGradient><linearGradient id="'+id+'-chip" x2=".7" y2="1"><stop stop-color="#e7f5ff"/><stop offset=".4" stop-color="#9ca6df"/><stop offset="1" stop-color="#555d9c"/></linearGradient><radialGradient id="'+id+'-die"><stop stop-color="#efffff"/><stop offset=".4" stop-color="#92e3f9"/><stop offset="1" stop-color="#777ed1"/></radialGradient></defs><ellipse cx="160" cy="230" rx="115" ry="10" fill="#57649f" opacity=".16"/><g transform="translate(160 119) scale(1 .72) rotate(45)"><rect x="-103" y="-97" width="206" height="206" rx="15" fill="#59699f"/><rect x="-103" y="-103" width="206" height="206" rx="15" fill="url(#'+id+'-board)" stroke="#f3f7ff" stroke-width="2"/><g class="tech-traces" fill="none" stroke="#687fba" stroke-width="2"></g><g class="tech-signals" fill="none" stroke="#d9ffff" stroke-width="3" stroke-linecap="round"></g><g class="tech-pins"></g><rect x="-51" y="-46" width="102" height="102" rx="8" fill="#545c98"/><rect x="-51" y="-54" width="102" height="102" rx="8" fill="url(#'+id+'-chip)" stroke="#e6eaff" stroke-width="2"/><rect x="-39" y="-42" width="78" height="78" rx="5" fill="#626ca9" stroke="#d2defb"/><rect x="-31" y="-34" width="62" height="62" rx="3" fill="url(#'+id+'-die)"/><g stroke="#eefaff" opacity=".6" stroke-width=".8" class="tech-grid"></g><rect class="tech-processor-core" x="-16" y="-19" width="32" height="32" rx="4" fill="#c8ffff" stroke="white"/><g fill="#eafaff" stroke="#8291c5"><circle cx="-88" cy="-88" r="4"/><circle cx="88" cy="-88" r="4"/><circle cx="88" cy="88" r="4"/><circle cx="-88" cy="88" r="4"/></g></g></svg>';
+ art.innerHTML='<svg viewBox="0 0 320 245" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="none"><defs><linearGradient id="'+id+'-board" x2=".7" y2="1"><stop stop-color="#c1d6ff"/><stop offset="1" stop-color="#8291d5"/></linearGradient><linearGradient id="'+id+'-chip" x2=".7" y2="1"><stop stop-color="#e7f5ff"/><stop offset=".4" stop-color="#9ca6df"/><stop offset="1" stop-color="#555d9c"/></linearGradient><radialGradient id="'+id+'-die"><stop stop-color="#efffff"/><stop offset=".4" stop-color="#92e3f9"/><stop offset="1" stop-color="#777ed1"/></radialGradient></defs><ellipse cx="160" cy="222" rx="96" ry="8" fill="#57649f" opacity=".16"/><g transform="translate(160 130) scale(.88 .64) rotate(45)"><rect x="-103" y="-97" width="206" height="206" rx="15" fill="#586ab4"/><rect x="-103" y="-103" width="206" height="206" rx="15" fill="url(#'+id+'-board)" stroke="#f3f7ff" stroke-width="2"/><g class="tech-traces" fill="none" stroke="#e1ebff" stroke-width="2"></g><g class="tech-signals" fill="none" stroke="#d9ffff" stroke-width="3" stroke-linecap="round"></g><g class="tech-pins"></g><rect x="-51" y="-46" width="102" height="102" rx="8" fill="#545c98"/><rect x="-51" y="-54" width="102" height="102" rx="8" fill="url(#'+id+'-chip)" stroke="#e6eaff" stroke-width="2"/><rect x="-39" y="-42" width="78" height="78" rx="5" fill="#626ca9" stroke="#d2defb"/><rect x="-31" y="-34" width="62" height="62" rx="3" fill="url(#'+id+'-die)"/><g stroke="#eefaff" opacity=".6" stroke-width=".8" class="tech-grid"></g><rect class="tech-processor-core" style="filter:drop-shadow(0 0 8px #9dfaff)" x="-16" y="-19" width="32" height="32" rx="4" fill="#c8ffff" stroke="white"/><g fill="#eafaff" stroke="#8291c5"><circle cx="-88" cy="-88" r="4"/><circle cx="88" cy="-88" r="4"/><circle cx="88" cy="88" r="4"/><circle cx="-88" cy="88" r="4"/></g></g></svg>';
  const ns='http://www.w3.org/2000/svg',traces=art.querySelector('.tech-traces'),signals=art.querySelector('.tech-signals'),pins=art.querySelector('.tech-pins'),grid=art.querySelector('.tech-grid');
  function node(parent,tag,a){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);parent.append(e);return e}
  for(let side=0;side<4;side++)for(let j=0;j<3;j++){
@@ -20,22 +20,29 @@ function technologyProcessorArt(art){
  for(let i=-24;i<=24;i+=16)node(grid,'path',{d:'M'+i+' -31 V25 M-28 '+(i-3)+' H28'});
 
  const svg=art.querySelector('svg');
- const overlay=node(svg,'g',{'pointer-events':'none','aria-hidden':'true'});
+
  const css=document.getElementById('tech-processor-style');
- if(!css.textContent.includes('tech-code-drift'))css.textContent += `
- .tech-code-drift{animation:tech-code-float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
- @keyframes tech-code-float{0%,100%{transform:translateY(2px);opacity:.85}50%{transform:translateY(-7px);opacity:1}}
- .tech-data-cell{animation:tech-cell-scan 3.4s ease-in-out infinite}
- @keyframes tech-cell-scan{0%,65%,100%{opacity:.16}20%{opacity:.9}}
- .tech-wireless{animation:tech-wireless-pulse 3s ease-in-out infinite}
- @keyframes tech-wireless-pulse{0%,100%{opacity:.25}45%{opacity:.9}}
- @media(prefers-reduced-motion:reduce){.tech-code-drift,.tech-data-cell,.tech-wireless{animation:none!important}}
- body[data-crystal-motion="off"] :is(.tech-code-drift,.tech-data-cell,.tech-wireless){animation:none!important}
- [data-motion-visible="false"] :is(.tech-code-drift,.tech-data-cell,.tech-wireless){animation-play-state:paused}
+ if(!css.textContent.includes('tech-typed-line'))css.textContent += `
+ .tech-typed-line{animation:tech-code-fade 12s linear infinite}
+ .tech-typed-reveal{transform-box:fill-box;transform-origin:left center;animation:tech-type 12s steps(var(--chars),end) infinite}
+ .tech-edge-light{animation:tech-edge-glow 5s ease-in-out infinite}
+ @keyframes tech-code-fade{0%{opacity:0}5%,68%{opacity:.34}90%,100%{opacity:0}}
+ @keyframes tech-type{0%{transform:scaleX(0)}42%,100%{transform:scaleX(1)}}
+ @keyframes tech-edge-glow{0%,100%{opacity:.18}50%{opacity:.85}}
+ body[data-crystal-motion="off"] :is(.tech-typed-line,.tech-typed-reveal,.tech-edge-light){animation:none!important}
+ [data-motion-visible="false"] :is(.tech-typed-line,.tech-typed-reveal,.tech-edge-light),body[data-motion-hidden="true"] :is(.tech-typed-line,.tech-typed-reveal,.tech-edge-light){animation-play-state:paused}
+ @media(prefers-reduced-motion:reduce){.tech-typed-line,.tech-typed-reveal,.tech-edge-light{animation:none!important}}
  `;
- function label(x,y,str,delay,size=11){const t=node(overlay,'text',{x,y,fill:'#354d91',stroke:'#eff8ff','stroke-width':'.8','paint-order':'stroke','font-family':'ui-monospace, monospace','font-size':size,'font-weight':750,class:'tech-code-drift',style:'animation-delay:'+delay+'s'});t.textContent=str}
- label(22,38,'</>',-1,16);label(252,38,'01',-3,14);
- const wireless=node(overlay,'g',{stroke:'#657fc1','stroke-width':1.5,'stroke-linecap':'round',fill:'none'});
- for(let i=0;i<2;i++){const radius=6+i*5;node(wireless,'path',{d:'M'+(160-radius)+' '+(23-i*4)+' Q160 '+(15-i*9)+' '+(160+radius)+' '+(23-i*4),class:'tech-wireless',style:'animation-delay:'+(-i*.45)+'s'})}
- node(wireless,'circle',{cx:160,cy:27,r:2,fill:'#6b91cd',stroke:'none'});
+ const defs=svg.querySelector('defs');
+ const bg=node(svg,'g',{'pointer-events':'none','aria-hidden':'true',fill:'#536ba8','font-family':'ui-monospace, SFMono-Regular, Consolas, monospace','font-size':'9.5'});
+ svg.insertBefore(bg,svg.querySelector('ellipse'));
+ const lines=[[19,19,'const app = () => {',0],[32,32,'let result = 0;',-1.6],[32,45,'for (let i = 0; i < n; i++) {',-3.2],[45,58,'result += i;',-4.8],[211,70,'return result;',-6.4],[13,204,'export default app;',-8],[205,216,'function build() {',-9.6]];
+ lines.forEach(([x,y,str,delay],i)=>{
+   const clip=node(defs,'clipPath',{id:id+'-typing-'+i,clipPathUnits:'userSpaceOnUse'});
+   node(clip,'rect',{x,y:y-10,width:str.length*6,height:13,class:'tech-typed-reveal',style:'--chars:'+str.length+';animation-delay:'+delay+'s'});
+   const t=node(bg,'text',{x,y,opacity:'.26',class:'tech-typed-line','clip-path':'url(#'+id+'-typing-'+i+')',style:'animation-delay:'+delay+'s'});t.textContent=str;
+ });
+ const board=svg.querySelector('g[transform]');
+ node(board,'path',{d:'M-89 -103 H89 Q103 -103 103 -89 V89',stroke:'#e6ffff','stroke-width':2.3,'stroke-linecap':'round',class:'tech-edge-light',fill:'none',opacity:'.5'});
+ node(board,'path',{d:'M-89 103 H89 Q103 103 103 89',stroke:'#b3f8ff','stroke-width':2.4,'stroke-linecap':'round',class:'tech-edge-light',fill:'none',opacity:'.5',style:'animation-delay:-2.5s'});
 }
