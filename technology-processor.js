@@ -61,9 +61,9 @@ function technologyProcessorArt(art){
  .tech-destination{animation:tech-node-cycle 6s ease-in-out infinite;animation-delay:var(--packet-delay,0s)}
  @keyframes tech-node-cycle{0%,56%,100%{fill:#dceaff}64%,70%{fill:#fff;stroke:#67e8ff}82%{fill:#dceaff}}
  .tech-halo{animation:tech-halo-cycle 6s ease-in-out infinite;transform-origin:160px 126px}
- @keyframes tech-halo-cycle{0%,28%,100%{opacity:.25;transform:scale(.86)}47%{opacity:.65;transform:scale(.98)}76%{opacity:.95;transform:scale(1.12)}}
+ @keyframes tech-halo-cycle{0%,28%,100%{opacity:.08;transform:scale(.86)}47%{opacity:.5;transform:scale(.98)}76%{opacity:1;transform:scale(1.12)}}
  .tech-energy-wave{animation:tech-wave-cycle 6s ease-out infinite;transform-origin:160px 130px;animation-delay:var(--wave-delay,0s)}
- @keyframes tech-wave-cycle{0%,60%{opacity:0;transform:scale(.65)}65%{opacity:.42}91%,100%{opacity:0;transform:scale(1.22)}}
+ @keyframes tech-wave-cycle{0%,60%{opacity:0;transform:scale(.65)}65%{opacity:.95}91%,100%{opacity:0;transform:scale(1.22)}}
  .tech-edge-light{animation:tech-glass-cycle 6s ease-in-out infinite}
  @keyframes tech-glass-cycle{0%,22%,100%{opacity:.2}43%,64%{opacity:1}85%{opacity:.4}}
  .tech-cursor{animation:tech-caret-cycle 6s linear infinite}
@@ -73,14 +73,17 @@ function technologyProcessorArt(art){
  @media(prefers-reduced-motion:reduce){.tech-halo,.tech-energy-wave,.tech-compute-cell,.tech-destination,.tech-cursor{animation:none!important}}
  `;
  const haloGradient=node(defs,'radialGradient',{id:id+'-halo'});
- node(haloGradient,'stop',{'stop-color':'#237aff','stop-opacity':'.85'});
- node(haloGradient,'stop',{offset:'.55','stop-color':'#4f9dff','stop-opacity':'.42'});
- node(haloGradient,'stop',{offset:'1','stop-color':'#80baff','stop-opacity':'0'});
+ node(haloGradient,'stop',{'stop-color':'#ffffff','stop-opacity':'1'});
+ node(haloGradient,'stop',{offset:'.55','stop-color':'#d3ffff','stop-opacity':'.98'});
+ node(haloGradient,'stop',{offset:'.76','stop-color':'#55eaff','stop-opacity':'.88'});
+ node(haloGradient,'stop',{offset:'.88','stop-color':'#3455c7','stop-opacity':'.54'});
+ node(haloGradient,'stop',{offset:'1','stop-color':'#3455c7','stop-opacity':'0'});
  const halo=node(svg,'ellipse',{cx:160,cy:126,rx:157,ry:110,fill:'url(#'+id+'-halo)',class:'tech-halo',opacity:'.4'});
  svg.insertBefore(halo,bg);
  for(let i=0;i<2;i++){
-  const wave=node(svg,'ellipse',{cx:160,cy:130,rx:123,ry:79,fill:'none',stroke:'#4f9dff','stroke-width':1.7,opacity:0,class:'tech-energy-wave',style:'--wave-delay:'+i*.22+'s'});
+  const wave=node(svg,'ellipse',{cx:160,cy:130,rx:132,ry:84,fill:'none',stroke:'#f2ffff','stroke-width':3.4,opacity:0,class:'tech-energy-wave',style:'--wave-delay:'+i*.22+'s'});
   svg.insertBefore(wave,bg);
+  wave.style.filter='drop-shadow(0 0 2px #284dbb) drop-shadow(0 0 3px #83faff)';
  }
  // Small individual cells replace the opaque central square while retaining the core beneath.
  const cells=node(board,'g',{'pointer-events':'none'});
