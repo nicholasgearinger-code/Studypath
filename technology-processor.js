@@ -61,7 +61,7 @@ function technologyProcessorArt(art){
  .tech-destination{animation:tech-node-cycle 6s ease-in-out infinite;animation-delay:var(--packet-delay,0s)}
  @keyframes tech-node-cycle{0%,56%,100%{fill:#dceaff}64%,70%{fill:#fff;stroke:#67e8ff}82%{fill:#dceaff}}
  .tech-halo{animation:tech-halo-cycle 6s ease-in-out infinite;transform-origin:160px 126px}
- @keyframes tech-halo-cycle{0%,28%,100%{opacity:.08;transform:scale(.86)}47%{opacity:.5;transform:scale(.98)}76%{opacity:1;transform:scale(1.12)}}
+ @keyframes tech-halo-cycle{0%,28%,100%{opacity:.08;transform:scale(.86)}47%{opacity:.22;transform:scale(.96)}64%{opacity:.86;transform:scale(1.03)}80%{opacity:.55;transform:scale(1.12)}}
  .tech-energy-wave{animation:tech-wave-cycle 6s ease-out infinite;transform-origin:160px 130px;animation-delay:var(--wave-delay,0s)}
  @keyframes tech-wave-cycle{0%,60%{opacity:0;transform:scale(.65)}65%{opacity:.95}91%,100%{opacity:0;transform:scale(1.22)}}
  .tech-edge-light{animation:tech-glass-cycle 6s ease-in-out infinite}
@@ -76,15 +76,31 @@ function technologyProcessorArt(art){
  node(haloGradient,'stop',{'stop-color':'#ffffff','stop-opacity':'1'});
  node(haloGradient,'stop',{offset:'.55','stop-color':'#d3ffff','stop-opacity':'.98'});
  node(haloGradient,'stop',{offset:'.76','stop-color':'#55eaff','stop-opacity':'.88'});
- node(haloGradient,'stop',{offset:'.88','stop-color':'#3455c7','stop-opacity':'.54'});
+ node(haloGradient,'stop',{offset:'.88','stop-color':'#5042b0','stop-opacity':'.65'});
  node(haloGradient,'stop',{offset:'1','stop-color':'#3455c7','stop-opacity':'0'});
  const halo=node(svg,'ellipse',{cx:160,cy:126,rx:157,ry:110,fill:'url(#'+id+'-halo)',class:'tech-halo',opacity:'.4'});
  svg.insertBefore(halo,bg);
+
+ // Two isometric shock fronts, with a contrasting dark rim and luminous crest.
  for(let i=0;i<2;i++){
-  const wave=node(svg,'ellipse',{cx:160,cy:130,rx:132,ry:84,fill:'none',stroke:'#f2ffff','stroke-width':3.4,opacity:0,class:'tech-energy-wave',style:'--wave-delay:'+i*.22+'s'});
+  const wave=node(svg,'g',{opacity:0,class:'tech-energy-wave',style:'--wave-delay:'+i*.32+'s'});
   svg.insertBefore(wave,bg);
-  wave.style.filter='drop-shadow(0 0 2px #284dbb) drop-shadow(0 0 3px #83faff)';
+  const outline='M160 31 Q167 31 174 36 L290 112 Q300 119 290 126 L174 202 Q160 212 146 202 L30 126 Q20 119 30 112 L146 36 Q153 31 160 31Z';
+  node(wave,'path',{d:outline,fill:'none',stroke:'#43328c','stroke-width':6,'stroke-linejoin':'round',opacity:'.68'});
+  node(wave,'path',{d:outline,fill:'none',stroke:'#50eeff','stroke-width':4,'stroke-linejoin':'round'});
+  node(wave,'path',{d:outline,fill:'none',stroke:'#ffffff','stroke-width':1.8,'stroke-linejoin':'round'});
  }
+ // The lower facets of the board catch the emitted light.
+ const under=node(board,'path',{d:'M-103 74 V89 Q-103 103 -89 103 H89 Q103 103 103 89 V74',fill:'none',stroke:'#d8ffff','stroke-width':5,'stroke-linecap':'round',class:'tech-underglow',opacity:'.15'});
+ css.textContent+=css.textContent.includes('@keyframes tech-underglow-cycle')?'':`
+ .tech-energy-wave{transform-origin:160px 119px}
+ @keyframes tech-wave-cycle{0%,58%{opacity:0;transform:scale(.74)}63%{opacity:1;transform:scale(.85)}78%{opacity:.9;transform:scale(1.06)}92%,100%{opacity:0;transform:scale(1.16)}}
+ .tech-underglow{animation:tech-underglow-cycle 6s ease-in-out infinite}
+ @keyframes tech-underglow-cycle{0%,45%,100%{opacity:.12}61%,72%{opacity:1}88%{opacity:.2}}
+ body[data-crystal-motion="off"] .tech-underglow{animation:none!important}
+ [data-motion-visible="false"] .tech-underglow,body[data-motion-hidden="true"] .tech-underglow{animation-play-state:paused}
+ @media(prefers-reduced-motion:reduce){.tech-underglow{animation:none!important}}
+ `;
  // Small individual cells replace the opaque central square while retaining the core beneath.
  const cells=node(board,'g',{'pointer-events':'none'});
  for(let row=0;row<4;row++)for(let col=0;col<4;col++){
