@@ -14,9 +14,9 @@ function technologyProcessorArt(art){
   const x=-30+j*30,end=-70+j*70,d='M'+x+' -51 V'+(-65-j%2*7)+' L'+end+' -86 V-96',tr='rotate('+side*90+')';
   node(traces,'path',{d,transform:tr,stroke:'#536cae','stroke-width':5.5,opacity:.65});
   node(traces,'path',{d,transform:tr});
-  node(signals,'path',{d,transform:tr,pathLength:100,class:'tech-processor-signal',style:'animation-delay:'+(-(j*.31+side*.62))+'s;animation-direction:'+((j+side)%2?'reverse':'normal')});
+  node(signals,'path',{d,transform:tr,pathLength:100,class:'tech-processor-signal',style:'--packet-delay:'+(j*.09+side*.12)+'s'});
   node(pins,'rect',{x:x-3,y:-59,width:6,height:13,rx:1,fill:'#e7eafa',stroke:'#939cc8',transform:tr});
-  node(traces,'circle',{cx:end,cy:-96,r:4.2,fill:'#f0ffff',stroke:'#7893cf','stroke-width':1.2,transform:tr});
+  node(traces,'circle',{cx:end,cy:-96,r:4.2,fill:'#f0ffff',stroke:'#7893cf','stroke-width':1.2,transform:tr,class:'tech-destination',style:'--packet-delay:'+(j*.09+side*.12)+'s'});
  }
  for(let i=-24;i<=24;i+=16)node(grid,'path',{d:'M'+i+' -31 V25 M-28 '+(i-3)+' H28'});
 
@@ -40,10 +40,56 @@ function technologyProcessorArt(art){
  const lines=[[19,19,'const app = () => {',0],[32,32,'let result = 0;',-1.6],[32,45,'for (let i = 0; i < n; i++) {',-3.2],[45,58,'result += i;',-4.8],[206,70,'return result;',-6.4],[13,204,'export default app;',-8],[194,226,'function build() {',-9.6]];
  lines.forEach(([x,y,str,delay],i)=>{
    const clip=node(defs,'clipPath',{id:id+'-typing-'+i,clipPathUnits:'userSpaceOnUse'});
-   node(clip,'rect',{x,y:y-12,width:str.length*6.85,height:15,class:'tech-typed-reveal',style:'--chars:'+str.length+';animation-delay:'+(delay*.5)+'s'});
-   const t=node(bg,'text',{x,y,opacity:'.26',class:'tech-typed-line','clip-path':'url(#'+id+'-typing-'+i+')',style:'animation-delay:'+(delay*.5)+'s'});t.textContent=str;
+   node(clip,'rect',{x,y:y-12,width:str.length*6.85,height:15,class:'tech-typed-reveal',style:'--chars:'+str.length+';animation-delay:'+(delay*.08)+'s'});
+   const t=node(bg,'text',{x,y,opacity:'.26',class:'tech-typed-line','clip-path':'url(#'+id+'-typing-'+i+')',style:'animation-delay:'+(delay*.08)+'s'});t.textContent=str;
  });
  const board=svg.querySelector('g[transform]');
  node(board,'path',{d:'M-89 -103 H89 Q103 -103 103 -89 V89',stroke:'#e6ffff','stroke-width':2.3,'stroke-linecap':'round',class:'tech-edge-light',fill:'none',opacity:'.5'});
  node(board,'path',{d:'M-89 103 H89 Q103 103 103 89',stroke:'#b3f8ff','stroke-width':2.4,'stroke-linecap':'round',class:'tech-edge-light',fill:'none',opacity:'.5',style:'animation-delay:-2.5s'});
+ // One coordinated six-second cycle: type, compute, transmit, release.
+ if(!css.textContent.includes('tech-compute-cycle'))css.textContent += `
+ .tech-typed-line{animation:tech-code-cycle 6s linear infinite}
+ .tech-typed-reveal{animation:tech-type-cycle 6s steps(var(--chars),end) infinite}
+ @keyframes tech-code-cycle{0%{opacity:0}4%,62%{opacity:.46}84%,100%{opacity:0}}
+ @keyframes tech-type-cycle{0%{transform:scaleX(0)}26%,100%{transform:scaleX(1)}}
+ .tech-processor-core{animation:tech-compute-cycle 6s ease-in-out infinite}
+ @keyframes tech-compute-cycle{0%,24%,100%{opacity:.38}38%,48%{opacity:1}70%{opacity:.65}}
+ .tech-compute-cell{animation:tech-cell-cycle 6s linear infinite;animation-delay:var(--cell-delay,0s)}
+ @keyframes tech-cell-cycle{0%,25%,100%{opacity:.16}30%,38%{opacity:1}43%{opacity:.24}49%{opacity:.85}60%,90%{opacity:.16}}
+ .tech-processor-signal{animation:tech-packet-cycle 6s linear infinite;animation-delay:var(--packet-delay,0s);stroke-dasharray:18 110}
+ @keyframes tech-packet-cycle{0%,39%{opacity:0;stroke-dashoffset:128}40%{opacity:1;stroke-dashoffset:128}65%{opacity:1;stroke-dashoffset:20}69%,100%{opacity:0;stroke-dashoffset:0}}
+ .tech-destination{animation:tech-node-cycle 6s ease-in-out infinite;animation-delay:var(--packet-delay,0s)}
+ @keyframes tech-node-cycle{0%,56%,100%{fill:#dceaff}64%,70%{fill:#fff;stroke:#67e8ff}82%{fill:#dceaff}}
+ .tech-halo{animation:tech-halo-cycle 6s ease-in-out infinite;transform-origin:160px 126px}
+ @keyframes tech-halo-cycle{0%,28%,100%{opacity:.25;transform:scale(.86)}47%{opacity:.65;transform:scale(.98)}76%{opacity:.95;transform:scale(1.12)}}
+ .tech-energy-wave{animation:tech-wave-cycle 6s ease-out infinite;transform-origin:160px 130px;animation-delay:var(--wave-delay,0s)}
+ @keyframes tech-wave-cycle{0%,60%{opacity:0;transform:scale(.65)}65%{opacity:.42}91%,100%{opacity:0;transform:scale(1.22)}}
+ .tech-edge-light{animation:tech-glass-cycle 6s ease-in-out infinite}
+ @keyframes tech-glass-cycle{0%,22%,100%{opacity:.2}43%,64%{opacity:1}85%{opacity:.4}}
+ .tech-cursor{animation:tech-caret-cycle 6s linear infinite}
+ @keyframes tech-caret-cycle{0%,5%,15%,25%{opacity:0}7%,12%,18%,23%{opacity:.65}30%,100%{opacity:0}}
+ body[data-crystal-motion="off"] [data-living-subject="Technology"] :is(.tech-halo,.tech-energy-wave,.tech-compute-cell,.tech-destination,.tech-cursor){animation:none!important}
+ [data-living-subject="Technology"][data-motion-visible="false"] :is(.tech-halo,.tech-energy-wave,.tech-compute-cell,.tech-destination,.tech-cursor),body[data-motion-hidden="true"] :is(.tech-halo,.tech-energy-wave,.tech-compute-cell,.tech-destination,.tech-cursor){animation-play-state:paused}
+ @media(prefers-reduced-motion:reduce){.tech-halo,.tech-energy-wave,.tech-compute-cell,.tech-destination,.tech-cursor{animation:none!important}}
+ `;
+ const haloGradient=node(defs,'radialGradient',{id:id+'-halo'});
+ node(haloGradient,'stop',{'stop-color':'#237aff','stop-opacity':'.85'});
+ node(haloGradient,'stop',{offset:'.55','stop-color':'#4f9dff','stop-opacity':'.42'});
+ node(haloGradient,'stop',{offset:'1','stop-color':'#80baff','stop-opacity':'0'});
+ const halo=node(svg,'ellipse',{cx:160,cy:126,rx:157,ry:110,fill:'url(#'+id+'-halo)',class:'tech-halo',opacity:'.4'});
+ svg.insertBefore(halo,bg);
+ for(let i=0;i<2;i++){
+  const wave=node(svg,'ellipse',{cx:160,cy:130,rx:123,ry:79,fill:'none',stroke:'#4f9dff','stroke-width':1.7,opacity:0,class:'tech-energy-wave',style:'--wave-delay:'+i*.22+'s'});
+  svg.insertBefore(wave,bg);
+ }
+ // Small individual cells replace the opaque central square while retaining the core beneath.
+ const cells=node(board,'g',{'pointer-events':'none'});
+ for(let row=0;row<4;row++)for(let col=0;col<4;col++){
+  node(cells,'rect',{x:-27+col*14,y:-30+row*14,width:11,height:11,rx:1.8,fill:'#edffff',stroke:'#9defff','stroke-width':.5,opacity:'.25',class:'tech-compute-cell',style:'--cell-delay:'+((row+col)*.075)+'s'});
+ }
+ const cursor=node(bg,'rect',{x:19,y:9,width:1.6,height:11,fill:'#376ab8',opacity:0,class:'tech-cursor'});
+ cursor.style.transformBox='fill-box';
+ cursor.style.animation='tech-caret-cycle 6s linear infinite, tech-caret-move 6s steps(18,end) infinite';
+ if(!css.textContent.includes('@keyframes tech-caret-move'))css.textContent+='@keyframes tech-caret-move{0%{transform:translateX(0)}26%,100%{transform:translateX(119px)}}';
+
 }
